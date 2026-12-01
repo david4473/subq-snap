@@ -75,8 +75,12 @@ Short and descriptive, in the imperative: `Add retry for 409 responses`, `Fix im
 
 1. Move the **Unreleased** entries in `CHANGELOG.md` under a new version heading.
 2. Bump the version in `package.json` **and** `SDK_VERSION` in `src/constants.ts`.
-3. Commit, then tag: `git tag v0.2.0 && git push --follow-tags`.
-4. Create a GitHub release from the tag. The **Publish** workflow runs the checks and publishes to npm with provenance. This needs an `NPM_TOKEN` secret in the repo settings.
+3. Commit and push, then tag: `git tag -a v0.2.0 -m "subq-snap 0.2.0" && git push origin v0.2.0`.
+4. Create a GitHub release from the tag. The **Publish** workflow checks that the tag matches `package.json` and that the version isn't on npm yet, runs the type check, tests and build, then publishes.
+
+Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so there's no npm token to manage, and provenance is attached automatically. The one-time setup is on the package's npm **Settings** page: add a **Trusted Publisher** for GitHub Actions with repository `david4473/subq-snap` and workflow `publish.yml`.
+
+npm never accepts the same version twice, so a release for a version that's already on npm fails at the check step.
 
 ## License
 

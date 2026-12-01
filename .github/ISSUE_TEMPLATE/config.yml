@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: SubQ API docs
+    url: https://docs.subq.ai
+    about: Questions about the API itself, models, pricing or limits.
+  - name: Security vulnerability
+    url: https://github.com/david4473/subq-snap/security/advisories/new
+    about: Please report security issues privately.

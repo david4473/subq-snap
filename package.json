@@ -3,25 +3,64 @@
   "version": "0.1.0",
   "description": "Unofficial, fully typed TypeScript SDK for SubQ Snap, Subquadratic's decision model (Decisions API).",
   "license": "MIT",
-  "keywords": ["subq", "subquadratic", "snap", "decision-model", "llm", "agents", "typescript", "sdk"],
+  "author": "david4473",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/david4473/subq-snap.git"
+  },
+  "homepage": "https://github.com/david4473/subq-snap#readme",
+  "bugs": {
+    "url": "https://github.com/david4473/subq-snap/issues"
+  },
+  "keywords": [
+    "subq",
+    "subquadratic",
+    "snap",
+    "decision-model",
+    "llm",
+    "agents",
+    "typescript",
+    "sdk"
+  ],
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./node": {
-      "import": { "types": "./dist/node.d.ts", "default": "./dist/node.js" },
-      "require": { "types": "./dist/node.d.cts", "default": "./dist/node.cjs" }
+      "import": {
+        "types": "./dist/node.d.ts",
+        "default": "./dist/node.js"
+      },
+      "require": {
+        "types": "./dist/node.d.cts",
+        "default": "./dist/node.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "sideEffects": false,
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",

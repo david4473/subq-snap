@@ -1,5 +1,10 @@
 # subq-snap
 
+[![npm](https://img.shields.io/npm/v/subq-snap.svg)](https://www.npmjs.com/package/subq-snap)
+[![CI](https://github.com/david4473/subq-snap/actions/workflows/ci.yml/badge.svg)](https://github.com/david4473/subq-snap/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Types](https://img.shields.io/npm/types/subq-snap.svg)](https://www.npmjs.com/package/subq-snap)
+
 A fully typed TypeScript SDK for **[SubQ Snap](https://subq.ai/introducing-subq-snap)**, Subquadratic's decision model.
 
 SubQ Snap doesn't generate text. You give it a **state** (text, a JSON object, or an array, plus up to 4 images) and a set of **questions**, and it returns **probabilities**: a yes/no likelihood, a choice among named options, or a position on an ordered scale. That makes it a cheap, fast building block for agent guardrails, routing, triage, moderation, and classification, with up to 384K tokens of context.
@@ -48,6 +53,7 @@ This SDK wraps the [Decisions API](https://docs.subq.ai/endpoints/decisions-api/
 - [API reference](#api-reference)
 - [Recipes](#recipes)
 - [Development](#development)
+- [Contributing](#contributing)
 
 ---
 
@@ -628,6 +634,10 @@ npm run build       # ESM + CJS + .d.ts into dist/
 
 The tests mock `fetch`, so they don't need an API key.
 
+## Contributing
+
+Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately, as described in [SECURITY.md](SECURITY.md). Release notes are in [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
-MIT
+[MIT](LICENSE). "SubQ" and "SubQ Snap" are trademarks of Subquadratic. This project is not affiliated with or endorsed by Subquadratic.

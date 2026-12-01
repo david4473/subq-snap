@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in the SDK doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Don't include API keys or private data.**
+        If the problem is with the SubQ API itself rather than this SDK, please contact Subquadratic.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest code that shows the problem.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error output
+      description: Error class, message, `status` / `errorType` if it's an `APIError`.
+      render: text
+  - type: input
+    id: sdk
+    attributes:
+      label: subq-snap version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and version
+      placeholder: "Node 22.5, Bun 1.1, Cloudflare Workers..."
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model ID
+      placeholder: "subq-snap-1.2"

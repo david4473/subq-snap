@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Smoke-test the built package
+        run: |
+          node -e "const s=require('./dist/index.cjs'); new s.SubQSnap({apiKey:'k'}); console.log('cjs ok')"
+          node --input-type=module -e "import {SubQSnap} from './dist/index.js'; import {imageFromFile} from './dist/node.js'; new SubQSnap({apiKey:'k'}); console.log('esm ok')"
+      - name: Check package contents
+        run: npm pack --dry-run

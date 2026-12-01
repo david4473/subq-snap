@@ -10,7 +10,7 @@ Thanks for helping out! Bug reports, docs fixes, and pull requests are all welco
 
 ## Getting started
 
-Requirements: Node 18 or later, and npm.
+Requirements: **Node 22.18+ or 24.11+** and npm for development (the build and test tools need it; `.nvmrc` pins Node 24). The published SDK itself still runs on Node 18+.
 
 ```bash
 git clone https://github.com/david4473/subq-snap.git
@@ -24,6 +24,7 @@ npm install
 | `npm test` | Vitest, including type-level tests (`expectTypeOf`) |
 | `npm run test:watch` | Vitest in watch mode |
 | `npm run build` | ESM + CJS + type declarations into `dist/` |
+| `npm run smoke` | Load the built package and run a mocked request (works on Node 18+) |
 | `npx tsx examples/<file>.ts` | Run an example against the real API (needs `SUBQ_API_KEY`) |
 
 The tests mock `fetch`, so they don't need an API key and never call the real API.

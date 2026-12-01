@@ -9,13 +9,14 @@ permissions:
   contents: read
 
 jobs:
+  # Type check, tests and build. The dev tools (tsup 9, Vitest 5) need Node 22.18+.
   test:
-    name: Node ${{ matrix.node }}
+    name: Test (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        node: [18, 20, 22]
+        node: [22, 24, 26]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,9 +27,31 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - name: Smoke-test the built package
-        run: |
-          node -e "const s=require('./dist/index.cjs'); new s.SubQSnap({apiKey:'k'}); console.log('cjs ok')"
-          node --input-type=module -e "import {SubQSnap} from './dist/index.js'; import {imageFromFile} from './dist/node.js'; new SubQSnap({apiKey:'k'}); console.log('esm ok')"
+      - run: node scripts/smoke.mjs
       - name: Check package contents
         run: npm pack --dry-run
+      - if: matrix.node == 24
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+  # The published SDK still supports Node 18+, so check the built package runs there.
+  runtime:
+    name: Runtime (Node ${{ matrix.node }})
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: node scripts/smoke.mjs
